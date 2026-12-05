@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Organizational Leader Profile: a case study of Jensen Huang's leadership at NVIDIA, from founding to resignation. Student research project by Huy Phan, CU Boulder.">
+<meta property="og:title" content="Jensen Huang: The Arc of a Founder">
+<meta property="og:description" content="A case study of Jensen Huang's leadership, persona, and social impact. Student research project, CU Boulder.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0c0d'/%3E%3Cpath d='M6 6h20v12l-8 8H6z' fill='%2376b900'/%3E%3C/svg%3E">
+<title>Jensen Huang: The Arc of a Founder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a dark technical keynote / product-brief look. Near-black panels, one signature green, hairline grids, monospaced data labels. Single dark theme by design. */
+:root {
+  --bg: #0b0c0d;
+  --panel: #141617;
+  --panel-2: #1b1e1f;
+  --ink: #f2f4f2;
+  --muted: #9aa19b;
+  --rule: #2a2e2c;
+  --accent: #76b900;   /* signature green: the rise */
+  --accent-dim: rgba(118,185,0,.14);
+  --fall: #ff4d5e;     /* the fall */
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, .dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+strong { color: var(--ink); font-weight: 600; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.measure { max-width: 70ch; }
+
+/* Top bar */
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(11,12,13,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.brand::before { content: ""; width: 14px; height: 14px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { font-family: var(--body); font-weight: 600; font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; padding: 17px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Hero */
+.hero-band { position: relative; border-bottom: 1px solid var(--rule); background:
+  radial-gradient(ellipse 60% 70% at 85% 10%, rgba(118,185,0,.18), transparent 70%),
+  linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 48px 48px,
+  var(--bg); }
+.hero-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,12,13,.55), var(--bg) 95%); pointer-events: none; }
+.hero { position: relative; z-index: 1; padding: 64px 0 40px; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: flex; gap: 14px; flex-wrap: wrap; }
+.kicker span + span::before { content: "//"; margin-right: 14px; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 8.5vw, 108px); line-height: .9; letter-spacing: -.005em; margin: 18px 0 22px; text-transform: uppercase; text-wrap: balance; }
+h1 .rise { color: var(--accent); }
+h1 .fall { color: var(--ink); -webkit-text-stroke: 0; }
+.thesis { font-size: 21px; line-height: 1.55; max-width: 62ch; margin: 0; color: #d6dad6; }
+.byline { margin-top: 22px; font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.draft-pill { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: var(--accent); color: #0b0c0d; padding: 3px 9px; font-weight: 500; }
+
+.stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); }
+.stat { padding: 20px 24px 24px 0; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
+.stat b { display: block; font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; color: var(--ink); }
+.stat b em { font-style: normal; color: var(--accent); }
+.stat span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* Exhibit / arc */
+.exhibit { margin: 56px 0 8px; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 20px 24px 24px; }
+.exhibit-label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.exhibit-label span:first-child { color: var(--accent); }
+.arc-box { overflow-x: auto; margin-top: 8px; }
+#arc { display: block; width: 100%; min-width: 640px; height: auto; }
+#arc .baseline { stroke: var(--rule); stroke-width: 1; }
+#arc .path-rise { fill: none; stroke: var(--accent); stroke-width: 3; filter: drop-shadow(0 0 6px rgba(118,185,0,.55)); }
+#arc .path-fall { fill: none; stroke: var(--fall); stroke-width: 3; stroke-dasharray: 6 5; }
+#arc .yr { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+#arc .dot { cursor: pointer; }
+#arc .dot circle.o { fill: var(--panel); stroke-width: 3; transition: r .15s; }
+#arc .dot:hover circle.o, #arc .dot.sel circle.o { r: 10; }
+#arc .dot.sel circle.o { fill: currentColor; }
+#arc .dot.sel .yr { fill: var(--ink); }
+#arc .dot:focus { outline: none; }
+
+.milestone { display: grid; grid-template-columns: 150px 1fr auto; gap: 24px; align-items: start; background: var(--panel-2); border-left: 3px solid var(--accent); padding: 18px 22px; margin-top: 12px; }
+.milestone.is-fall { border-left-color: var(--fall); }
+.milestone .when { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; color: var(--accent); }
+.milestone.is-fall .when { color: var(--fall); }
+.milestone h3 { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .01em; margin: 0 0 4px; text-transform: uppercase; }
+.milestone p { margin: 0; font-size: 16px; color: #d6dad6; }
+.milestone .src { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
+.stepper { display: flex; gap: 8px; }
+.stepper button { font: 600 13px var(--body); background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 7px 14px; cursor: pointer; }
+.stepper button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Sections */
+section.part { padding: 80px 0 8px; scroll-margin-top: 64px; }
+.part-head { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 20px; margin-bottom: 22px; }
+.part-num { font-family: var(--mono); font-weight: 500; font-size: 14px; color: var(--accent); letter-spacing: .08em; }
+.part-num::before { content: "["; color: var(--muted); } .part-num::after { content: "]"; color: var(--muted); }
+.part-head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.4vw, 48px); line-height: 1; margin: 0; text-transform: uppercase; text-wrap: balance; }
+.part-head .q { grid-column: 2; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 8px; }
+.part-body { margin-left: 108px; }
+.part-body p { margin: 0 0 1em; color: #d6dad6; }
+.part-body p.lead { font-size: 21px; color: var(--ink); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 8px 0 28px; }
+.card { background: var(--panel); padding: 22px; display: flex; flex-direction: column; gap: 8px; transition: background .2s; }
+.card:hover { background: var(--panel-2); }
+.card h3 { font-family: var(--display); font-weight: 700; font-size: 22px; text-transform: uppercase; margin: 0 0 2px; }
+.card p { font-size: 15.5px; line-height: 1.55; margin: 0; color: #d6dad6; }
+.card .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.card .tag.plus { color: var(--accent); }
+.card .tag.minus { color: var(--fall); }
+.card .src { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 8px 0 28px; }
+.compare > div { background: var(--panel); padding: 22px 24px; }
+.compare h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 12px; }
+.compare .proj { border-top: 3px solid var(--accent); } .compare .proj h3 { color: var(--accent); }
+.compare .doc { border-top: 3px solid var(--fall); } .compare .doc h3 { color: var(--fall); }
+.compare ul { margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.55; color: #d6dad6; }
+.compare li + li { margin-top: 10px; }
+.compare li::marker { color: var(--muted); }
+
+.pull { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; margin: 28px 0; max-width: 30ch; }
+.pull cite { display: block; font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 12px; text-transform: none; color: var(--muted); margin-top: 10px; }
+
+.todo { border: 1px dashed rgba(255,77,94,.6); background: rgba(255,77,94,.06); color: #ff8a96; font-family: var(--mono); font-size: 13px; padding: 10px 14px; margin: 18px 0; }
+.todo::before { content: "TODO  "; color: var(--fall); font-weight: 500; }
+
+/* Sources */
+.src-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.src-grid h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.vid { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.vid .play { width: 40px; height: 40px; background: var(--accent-dim); border: 1px solid var(--accent); display: grid; place-items: center; }
+.vid .play::after { content: ""; border-left: 11px solid var(--accent); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.vid a { font-family: var(--body); font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink); }
+.vid a:hover { color: var(--accent); }
+.vid .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.vid .use { font-size: 14.5px; line-height: 1.5; margin-top: 4px; color: #c9cec9; }
+.ref { font-size: 15px; line-height: 1.55; padding: 14px 0 14px 2em; text-indent: -2em; border-bottom: 1px solid var(--rule); margin: 0; color: #d6dad6; }
+.ref .use { display: block; text-indent: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.contents { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 40px 0 0; }
+.contents a { background: var(--panel); padding: 14px 14px 16px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 6px; transition: background .2s; }
+.contents a:hover { background: var(--panel-2); }
+.contents b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--accent); }
+.contents span { font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1.15; text-transform: uppercase; }
+.brand-table { width: 100%; border-collapse: collapse; margin: 8px 0 28px; background: var(--panel); border: 1px solid var(--rule); font-size: 15px; }
+.brand-table th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.brand-table td { padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; color: #d6dad6; line-height: 1.5; }
+.brand-table td:first-child { font-family: var(--display); font-weight: 700; font-size: 17px; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.brand-table td:last-child { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.table-box { overflow-x: auto; }
+.plan { list-style: none; counter-reset: step; padding: 0; margin: 8px 0 24px; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.plan li { counter-increment: step; background: var(--panel); padding: 16px 18px 16px 64px; position: relative; color: #d6dad6; font-size: 16px; }
+.plan li::before { content: "0" counter(step); position: absolute; left: 18px; top: 14px; font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--accent); }
+.plan li strong { display: block; font-family: var(--display); font-weight: 700; font-size: 18px; text-transform: uppercase; margin-bottom: 2px; }
+.sub { font-family: var(--display); font-weight: 700; font-size: 22px; text-transform: uppercase; margin: 28px 0 10px; }
+.refs { max-width: 82ch; }
+.refs .ref .watch { font-family: var(--mono); font-size: 12px; }
+@media (max-width: 820px) { .contents { grid-template-columns: repeat(2, 1fr); } }
+footer { margin-top: 88px; border-top: 1px solid var(--rule); padding: 24px 0 56px; font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .disclaim { flex-basis: 100%; }
+
+@media (max-width: 820px) {
+  body { font-size: 17px; }
+  .nav { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .part-head { grid-template-columns: 1fr; }
+  .part-head .q { grid-column: 1; }
+  .part-body { margin-left: 0; }
+  .compare, .src-grid { grid-template-columns: 1fr; }
+  .milestone { grid-template-columns: 1fr; gap: 10px; }
+  .exhibit { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Leader Profile</div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">Leader</a>
+      <a href="#traits">Traits</a>
+      <a href="#persona">Persona &amp; Brand</a>
+      <a href="#impact">Social Impact</a>
+      <a href="#inspiration">Inspiration</a>
+      <a href="#reflection">Alignment</a>
+      <a href="#sources">References</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-band"><div class="wrap">
+  <div class="hero">
+    <div class="kicker"><span>Organizational Leader Profile</span><span>Business &amp; Leadership</span><span>1993–2026</span></div>
+    <h1><span class="rise">Jensen Huang</span><br>The Arc of a Founder</h1>
+    <p class="thesis">The traits that let Jensen Huang build NVIDIA into the engine of the AI era were long-term bets, a flat organization, resilience learned through hardship, and a magnetic personal brand. The same traits left the company exposed when he left.</p>
+    <div class="byline">Huy Phan · CU Boulder · December 2026 <span class="draft-pill">Final</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>1993</b><span>Co-founded NVIDIA</span></div>
+    <div class="stat"><b>33<em> yrs</em></b><span>As CEO</span></div>
+    <div class="stat"><b>7</b><span>Milestones in the arc</span></div>
+    <div class="stat"><b>10</b><span>Sources · 5 video, 5 text</span></div>
+  </div>
+</div></div>
+<main class="wrap">
+
+  <nav class="contents" aria-label="Project contents">
+    <a href="#overview"><b>01</b><span>Description of the Leader</span></a>
+    <a href="#traits"><b>02</b><span>Personality Traits &amp; Habits</span></a>
+    <a href="#persona"><b>03</b><span>Persona &amp; Brand</span></a>
+    <a href="#impact"><b>04</b><span>Social Impact</span></a>
+    <a href="#inspiration"><b>05</b><span>Inspiration</span></a>
+    <a href="#reflection"><b>06</b><span>Personal Alignment</span></a>
+    <a href="#sources"><b>07</b><span>References (APA)</span></a>
+  </nav>
+
+  <div class="exhibit" aria-labelledby="ex1">
+    <div class="exhibit-label"><span id="ex1">Exhibit 1 · The arc, 1993–2026</span><span>Milestones, not to scale · select a point</span></div>
+    <div class="arc-box"><svg id="arc" viewBox="0 0 1000 300" role="group" aria-label="Timeline of Jensen Huang's leadership arc"></svg></div>
+    <div id="milestone" class="milestone" aria-live="polite"></div>
+  </div>
+
+  <!-- 1 -->
+  <section class="part" id="overview">
+    <div class="part-head">
+      <div class="part-num">01</div>
+      <h2>Description of the Leader</h2>
+      <div class="q">Who he is and his impact on his organizational field</div>
+    </div>
+    <div class="part-body measure">
+      <p class="lead">Jensen Huang co-founded NVIDIA in 1993 and led it as CEO for 33 years. In that time he turned a small graphics-chip startup into the company whose hardware powers much of the artificial intelligence (AI) industry.</p>
+      <p>Huang's background helps explain his leadership. Witt (2025) traces his path from an immigrant childhood in the United States, including a difficult stretch at a rural boarding school, to engineering degrees and early jobs in chip design. Those experiences shaped the toughness and work ethic that define his reputation. Kim (2024) shows that NVIDIA nearly failed in its first years and survived early missteps that would have killed most startups.</p>
+      <p>Three decisions show his impact. First, he moved the company past its failed first product (NTU, 2023). Second, he bet NVIDIA's future on parallel computing and the CUDA software platform years before there was a clear market, betting the company on AI based on a few promising scientific results (Witt, 2025). Third, he repositioned NVIDIA as the builder of "AI factories" (NVIDIA, 2026).</p>
+      <p>His tenure ended abruptly in November 2026, when NVIDIA announced his resignation amid reported allegations about his personal conduct (CBS News, 2026). This project treats his leadership as a complete arc: the experiences that formed him, the strategy that built NVIDIA, and the weaknesses his departure exposed.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="traits">
+    <div class="part-head">
+      <div class="part-num">02</div>
+      <h2>Personality Traits &amp; Habits</h2>
+      <div class="q">The traits and habits that set him apart from others in his field</div>
+    </div>
+    <div class="part-body">
+      <p class="measure">Three habits recur across my sources. Each one was a real strength, and each one carried a cost.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Owning the setback</h3>
+          <span class="tag plus">Strength</span>
+          <p>After NVIDIA chose the wrong technology for its first chip, Huang told its key partner, Sega, that the company could not deliver, and then asked for continued support. That honesty bought NVIDIA time to change course.</p>
+          <span class="tag minus">Cost</span>
+          <p>The company's survival depended on one leader's persuasion, a pattern that never fully went away.</p>
+          <span class="src">NTU (2023); Kim (2024)</span>
+        </article>
+        <article class="card">
+          <h3>Resilience as discipline</h3>
+          <span class="tag plus">Strength</span>
+          <p>He argues that people with very high expectations have low resilience, and that character comes from hardship. That idea fueled a relentless culture.</p>
+          <span class="tag minus">Cost</span>
+          <p>Witt documents a harsh side, including public outbursts at employees, which they describe as intense but formative.</p>
+          <span class="src">Stanford Graduate School of Business (2024); Witt (2025)</span>
+        </article>
+        <article class="card">
+          <h3>Flat, open communication</h3>
+          <span class="tag plus">Strength</span>
+          <p>He kept the organization flat, skipped one-on-ones, and shared strategy with everyone at once so information moved fast.</p>
+          <span class="tag minus">Cost</span>
+          <p>NVIDIA was flat around one powerful CEO rather than truly self-managing, so coordination still ran through him.</p>
+          <span class="src">Sana (2023); Lee &amp; Edmondson (2017)</span>
+        </article>
+      </div>
+      <blockquote class="pull">"I wish upon you ample doses of pain and suffering."<cite>Huang to Stanford students · Stanford Graduate School of Business (2024)</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="persona">
+    <div class="part-head">
+      <div class="part-num">03</div>
+      <h2>Persona &amp; Brand</h2>
+      <div class="q">A detailed analysis of his persona and brand, with evidence and examples</div>
+    </div>
+    <div class="part-body">
+      <p class="measure">Huang's public image rests on two themes: the humble, hardworking engineer and the confident visionary of the AI era. His brand is built from five repeated elements.</p>
+      <div class="table-box"><table class="brand-table">
+        <thead><tr><th scope="col">Element</th><th scope="col">Example</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>Origin story</td><td>He retells NVIDIA's near-collapse, including admitting to Sega that the company had built the wrong chip, as a lesson for graduates.</td><td>NTU (2023)</td></tr>
+          <tr><td>Signature look</td><td>The black leather jacket he wears on stage makes him instantly recognizable and sets him apart from the typical suited CEO.</td><td>NVIDIA (2026)</td></tr>
+          <tr><td>Slogans</td><td>Memorable lines such as wishing students "pain and suffering" turn his philosophy into quotable soundbites.</td><td>Stanford Graduate School of Business (2024)</td></tr>
+          <tr><td>Stage presence</td><td>Long, theatrical keynotes turn chip roadmaps into a story about "AI factories" and the future of computing.</td><td>NVIDIA (2026)</td></tr>
+          <tr><td>Core values</td><td>Hard work, honesty about failure, flat and open communication, and bold long-term bets.</td><td>Sana (2023); Kim (2024)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="measure">The comparison below separates the image he communicates from what independent sources document.</p>
+      <div class="compare">
+        <div class="proj">
+          <h3>Projected image</h3>
+          <ul>
+            <li>Stories of struggle and near-failure, told to graduates as life lessons (NTU, 2023; Stanford Graduate School of Business, 2024).</li>
+            <li>The signature black leather jacket and long, theatrical keynotes that turn chip roadmaps into a story about the future (NVIDIA, 2026).</li>
+            <li>Values: hard work, honesty about failure, and bold long-term vision.</li>
+          </ul>
+        </div>
+        <div class="doc">
+          <h3>Documented record</h3>
+          <ul>
+            <li>Work ethic and long-term bets are confirmed by both biographies (Kim, 2024; Witt, 2025).</li>
+            <li>A demanding, sometimes harsh management style the stage persona does not show (Witt, 2025).</li>
+            <li>A brand so tied to NVIDIA's success that the November 2026 allegations damaged it immediately (CBS News, 2026).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="measure">
+        <p>Hayward, Rindova, and Pollock (2004) explain this gap. Media tend to credit a company's success to its CEO's personal qualities rather than to broader factors, creating "celebrity CEOs." A CEO who believes that coverage can become overconfident. This project separates the brand Huang built from the record of his actions, and looks at how quickly a strong personal brand can become a liability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="impact">
+    <div class="part-head">
+      <div class="part-num">04</div>
+      <h2>Social Impact</h2>
+      <div class="q">His influence on society, including his social media presence and messaging</div>
+    </div>
+    <div class="part-body measure">
+      <p class="lead">Huang's leadership affects NVIDIA's employees, the researchers and developers who build on its technology, investors, and the students and workers trying to understand what AI means for their futures.</p>
+      <p><strong>His central message.</strong> AI is a once-in-a-generation shift, and people should move toward it rather than fear it. At NTU he told graduates they were at the starting line of AI and should run hard to seize the opportunity (NTU, 2023). At GTC 2026 he framed AI as a new industrial revolution powered by "AI factories" (NVIDIA, 2026). Critics point out that the head of the leading AI-chip company has a direct financial interest in making AI sound inevitable.</p>
+      <p><strong>Social media presence.</strong> Huang did not build his influence through a large personal social media following. His online presence comes mainly from institutional channels: NVIDIA's official YouTube channel streams his keynotes to a global audience (NVIDIA, 2026), universities publish his talks (NTU, 2023; Stanford Graduate School of Business, 2024), and news outlets carry his biggest moments (CBS News, 2026). Viewers then clip and share these videos widely, so his messages travel far beyond the room without his posting them himself.</p>
+      <p><strong>How his messaging works.</strong> Because his platform is the stage rather than a feed, his messages are long-form and story-driven. He pairs a personal lesson (resilience, honesty about failure) with a big claim about the future (AI will transform every industry). That pairing makes his message feel both personal and urgent, and it reinforces the brand described in Section 03.</p>
+      <p><strong>Impact beyond popularity.</strong> CUDA became a standard tool for AI researchers, which made NVIDIA's hardware the foundation for much of modern AI development (Kim, 2024; Witt, 2025). There was also an unintended consequence. Wasserman (2003) finds that the more successful a founder-CEO is, the more control and attachment they tend to have, which makes succession harder. Huang's sudden exit left NVIDIA without an obvious successor (CBS News, 2026).</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="inspiration">
+    <div class="part-head">
+      <div class="part-num">05</div>
+      <h2>Inspiration</h2>
+      <div class="q">Why he inspires me, and how his leadership style aligns with or differs from mine</div>
+    </div>
+    <div class="part-body">
+      <div class="cards">
+        <article class="card"><h3>The climb</h3><p>An immigrant kid who worked ordinary jobs went on to build the company at the center of the technology I study (Witt, 2025). As an Information Science student who works in retail, I find that meaningful.</p></article>
+        <article class="card"><h3>The patient bet</h3><p>NVIDIA kept investing in parallel computing and CUDA for years before AI made them pay off (Kim, 2024). I want that kind of conviction: committing because the reasoning holds up, not because the idea is popular.</p></article>
+        <article class="card"><h3>Owning failure</h3><p>Admitting to a major partner that NVIDIA had built the wrong thing, and turning that honesty into a second chance, is a model of accountability under pressure (NTU, 2023).</p></article>
+      </div>
+      <h3 class="sub">How his style aligns with or differs from mine</h3>
+      <div class="compare">
+        <div class="proj">
+          <h3>Where we align</h3>
+          <ul>
+            <li><strong>Explaining technology through stories.</strong> At Apple I help customers understand technology by connecting it to what they need, the same instinct Huang uses on stage (NVIDIA, 2026).</li>
+            <li><strong>Persistence.</strong> I value sticking with hard, long-term work, like my research on AI and critical thinking, much as he stuck with CUDA (Kim, 2024).</li>
+            <li><strong>Owning mistakes.</strong> I believe in admitting errors early, which is the core of his Sega story (NTU, 2023).</li>
+          </ul>
+        </div>
+        <div class="doc">
+          <h3>Where we differ</h3>
+          <ul>
+            <li><strong>One-on-one support.</strong> Huang avoids one-on-ones (Sana, 2023). I believe individual check-ins help people grow, especially newer team members.</li>
+            <li><strong>Feedback style.</strong> Witt (2025) documents harsh public criticism. I prefer to give direct but respectful feedback, usually in private.</li>
+            <li><strong>Sharing the spotlight.</strong> His brand centers on him (Hayward et al., 2004). I want my teams to be known for their work, not for me.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="measure">His resignation complicates this (CBS News, 2026). The confidence and central role that made him effective may have kept anyone from checking him. So I am inspired by specific behaviors, not by the person as a whole.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="reflection">
+    <div class="part-head">
+      <div class="part-num">06</div>
+      <h2>Personal Alignment</h2>
+      <div class="q">My leadership persona compared with his, and how I plan to grow</div>
+    </div>
+    <div class="part-body measure">
+      <p><strong>My leadership persona.</strong> I see myself as a communicator and a builder. Like Huang, I am building technical depth while working in a customer-facing role. As a Retail Specialist at Apple, I explain technology to people every day, a small-scale version of what Huang does in a keynote (NVIDIA, 2026). My two IBM internships also showed me how large technology organizations communicate strategy.</p>
+      <p><strong>Compared with Huang.</strong> We share a drive to make technology understandable and a willingness to commit to long-term work. The biggest gap is scale and confidence: he communicates a vision to thousands of people at once, while I am still building that skill in classrooms and on the sales floor.</p>
+      <p><strong>What I would do differently.</strong> Huang's exit shows the cost of a leader becoming irreplaceable. Research on founder-CEOs (Wasserman, 2003) and celebrity CEOs (Hayward et al., 2004) suggests that success can concentrate power and confidence in risky ways. If I lead a team, I want to develop the people around me, make room for others to step up, and hold myself to the standards I expect from others.</p>
+      <h3 class="sub">My growth plan</h3>
+      <ol class="plan">
+        <li><strong>Communicate openly</strong>In team projects next semester, share goals, progress, and problems with the whole group in one place instead of in side conversations, the way Huang shares direction with everyone at once (Sana, 2023).</li>
+        <li><strong>Make one long-term bet</strong>Keep developing my AI and critical thinking research through graduation in May 2027, even when shorter, easier projects are available (Kim, 2024).</li>
+        <li><strong>Practice speaking to a room</strong>Volunteer to present group work and in my design club so I build the confidence to explain a vision to a larger audience (NVIDIA, 2026).</li>
+        <li><strong>Make myself replaceable</strong>When I lead anything, document how it works and train someone else to run it, so the team never depends on one person (Wasserman, 2003).</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="part" id="sources">
+    <div class="part-head">
+      <div class="part-num">07</div>
+      <h2>References</h2>
+      <div class="q">APA 7th edition · 5 videos, 2 books, 3 peer-reviewed articles</div>
+    </div>
+    <div class="part-body">
+      <div class="refs">
+          <p class="ref">CBS News. (2026, November 12). <em>Nvidia CEO Jensen Huang resigns, company says</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=_0rMGoBl2RM">https://www.youtube.com/watch?v=_0rMGoBl2RM</a><span class="use">Video · how his tenure ended · 01, 03, 04, 05</span></p>
+          <p class="ref">Hayward, M. L. A., Rindova, V. P., &amp; Pollock, T. G. (2004). Believing one's own press: The causes and consequences of CEO celebrity. <em>Strategic Management Journal, 25</em>(7), 637–653. <a href="https://doi.org/10.1002/smj.405">https://doi.org/10.1002/smj.405</a><span class="use">Journal article · celebrity-CEO framework · 03, 05, 06</span></p>
+          <p class="ref">Kim, T. (2024). <em>The Nvidia way: Jensen Huang and the making of a tech giant.</em> W. W. Norton &amp; Company.<span class="use">Book · 100+ insider interviews · 01, 02, 03, 04, 05, 06</span></p>
+          <p class="ref">Lee, M. Y., &amp; Edmondson, A. C. (2017). Self-managing organizations: Exploring the limits of less-hierarchical organizing. <em>Research in Organizational Behavior, 37,</em> 35–58. <a href="https://doi.org/10.1016/j.riob.2017.10.002">https://doi.org/10.1016/j.riob.2017.10.002</a><span class="use">Journal article · flat-organization research · 02</span></p>
+          <p class="ref">NTU. (2023, May 27). <em>Jensen Huang gave speech in National Taiwan University graduation ceremony</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=wRcgw0tFoFs">https://www.youtube.com/watch?v=wRcgw0tFoFs</a><span class="use">Video · near-failure and "starting line of AI" · 01, 02, 03, 04, 05</span></p>
+          <p class="ref">NVIDIA. (2026, March 16). <em>NVIDIA GTC keynote 2026</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=jw_o0xr8MWU">https://www.youtube.com/watch?v=jw_o0xr8MWU</a><span class="use">Video · persona on stage, "AI factories" · 01, 03, 04, 05, 06</span></p>
+          <p class="ref">Sana. (2023). <em>In conversation</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=Lzp8glSke9w">https://www.youtube.com/watch?v=Lzp8glSke9w</a><span class="use">Video · flat structure, no one-on-ones · 02, 03, 05, 06</span></p>
+          <p class="ref">Stanford Graduate School of Business. (2024). <em>Jensen Huang, Founder and CEO of NVIDIA</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=lXLBTBBil2U">https://www.youtube.com/watch?v=lXLBTBBil2U</a><span class="use">Video · leadership philosophy, "pain and suffering" · 02, 03, 04</span></p>
+          <p class="ref">Wasserman, N. (2003). Founder-CEO succession and the paradox of entrepreneurial success. <em>Organization Science, 14</em>(2), 149–172. <a href="https://doi.org/10.1287/orsc.14.2.149.14995">https://doi.org/10.1287/orsc.14.2.149.14995</a><span class="use">Journal article · founder succession · 04, 06</span></p>
+          <p class="ref">Witt, S. (2025). <em>The thinking machine: Jensen Huang, Nvidia, and the world's most coveted microchip.</em> Viking.<span class="use">Book · biography with deep access · 01, 02, 03, 04, 05</span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Organizational Leader Profile Research Project · Final</span>
+    <span>Huy Phan · December 2026</span>
+    <span class="disclaim">Independent student research project. Not affiliated with, sponsored by, or endorsed by NVIDIA Corporation.</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var milestones = [
+    { when: "1993", title: "NVIDIA is founded", text: "Huang co-founds a graphics-chip startup and becomes its CEO, a role he holds for 33 years.", src: "Kim (2024)", fall: false, y: 228 },
+    { when: "1990s", title: "The near-collapse", text: "NVIDIA's first chip uses the wrong technology. Huang admits it to Sega and asks for support, which buys the company time to change course.", src: "NTU (2023); Kim (2024)", fall: false, y: 262 },
+    { when: "2000s–10s", title: "The parallel-computing bet", text: "Huang bets the company on parallel computing and CUDA, then on AI, years before the market exists.", src: "Witt (2025); Kim (2024)", fall: false, y: 178 },
+    { when: "2023", title: "“The starting line of AI”", text: "At NTU, he tells graduates that every industry will be transformed and urges them to run toward the opportunity.", src: "NTU (2023)", fall: false, y: 118 },
+    { when: "2024", title: "“Pain and suffering”", text: "At Stanford, he argues that resilience, built through hardship, matters more than high expectations.", src: "Stanford Graduate School of Business (2024)", fall: false, y: 84 },
+    { when: "Mar 2026", title: "AI factories", text: "At GTC 2026, he presents NVIDIA as the builder of AI factories, the peak of his public persona.", src: "NVIDIA (2026)", fall: false, y: 52 },
+    { when: "Nov 2026", title: "The resignation", text: "NVIDIA announces his resignation amid reported allegations about his personal conduct, leaving no obvious successor.", src: "CBS News (2026); Wasserman (2003)", fall: true, y: 236 }
+  ];
+  var svg = document.getElementById("arc");
+  var NS = "http://www.w3.org/2000/svg";
+  var x0 = 70, x1 = 930, base = 280;
+  var pts = milestones.map(function (m, i) { return [x0 + i * (x1 - x0) / (milestones.length - 1), m.y]; });
+
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  function curve(p) {
+    var d = "M" + p[0][0] + "," + p[0][1];
+    for (var i = 0; i < p.length - 1; i++) {
+      var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], n = p[i + 2] || c;
+      var c1x = b[0] + (c[0] - a[0]) / 6, c1y = b[1] + (c[1] - a[1]) / 6;
+      var c2x = c[0] - (n[0] - b[0]) / 6, c2y = c[1] - (n[1] - b[1]) / 6;
+      d += " C" + c1x + "," + c1y + " " + c2x + "," + c2y + " " + c[0] + "," + c[1];
+    }
+    return d;
+  }
+  el("line", { x1: 40, x2: 960, y1: base, y2: base, "class": "baseline" });
+  el("path", { d: curve(pts.slice(0, 6)), "class": "path-rise" });
+  el("path", { d: curve(pts.slice(5)), "class": "path-fall" });
+
+  var dots = [];
+  milestones.forEach(function (m, i) {
+    var g = el("g", { "class": "dot", tabindex: "0", role: "button", "aria-label": m.when + ": " + m.title });
+    g.style.color = m.fall ? "var(--fall)" : "var(--accent)";
+    el("line", { x1: pts[i][0], x2: pts[i][0], y1: pts[i][1] + 10, y2: base, stroke: "var(--rule)", "stroke-dasharray": "2 4" }, g);
+    el("circle", { cx: pts[i][0], cy: pts[i][1], r: 7, "class": "o", stroke: "currentColor" }, g);
+    var t = el("text", { x: pts[i][0], y: base + 16, "text-anchor": "middle", "class": "yr" }, g);
+    t.textContent = m.when;
+    g.addEventListener("click", function () { select(i); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
+    dots.push(g);
+  });
+  svg.setAttribute("viewBox", "0 0 1000 304");
+
+  var box = document.getElementById("milestone"), cur = 0;
+  function select(i) {
+    cur = (i + milestones.length) % milestones.length;
+    var m = milestones[cur];
+    dots.forEach(function (d, j) { d.classList.toggle("sel", j === cur); });
+    box.classList.toggle("is-fall", m.fall);
+    box.innerHTML = '<div class="when"></div><div><h3></h3><p></p><div class="src"></div></div>' +
+      '<div class="stepper"><button type="button" id="prev" aria-label="Previous milestone">← Prev</button><button type="button" id="next" aria-label="Next milestone">Next →</button></div>';
+    box.querySelector(".when").textContent = m.when;
+    box.querySelector("h3").textContent = m.title;
+    box.querySelector("p").textContent = m.text;
+    box.querySelector(".src").textContent = "Source: " + m.src;
+    box.querySelector("#prev").onclick = function () { select(cur - 1); };
+    box.querySelector("#next").onclick = function () { select(cur + 1); };
+  }
+  select(0);
+})();
+</script>
+</body>
+</html>
